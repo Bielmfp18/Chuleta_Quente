@@ -1,7 +1,7 @@
 -- Database: 
-CREATE DATABASE IF NOT EXISTS `tinsphpdb01` DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci;
+CREATE DATABASE IF NOT EXISTS `chuleta_quente` DEFAULT CHARACTER SET utf8 COLLATE utf8_general_ci;
 
-USE `tinsphpdb01`;
+USE `chuleta_quente`;
 
 -- --------------------------------------------------------
 -- Estrutura da tabela `produtos`
@@ -122,34 +122,54 @@ MODIFY
   `id` int(11) NOT NULL AUTO_INCREMENT,
   AUTO_INCREMENT = 10;
 
+<<<<<<< HEAD
 -- -- Estrutura para tabela `tipos`
+=======
+-- Estrutura para tabela `tipos`
+>>>>>>> a754c10b7015580679f0efb35d71ab6cfaaf9ac3
 CREATE TABLE `tipos` (
   `id` int(11) NOT NULL,
   `sigla` varchar(3) NOT NULL,
   `rotulo` varchar(15) NOT NULL
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8;
 
+<<<<<<< HEAD
 -- -- Despejando dados para a tabela `tipos`
+=======
+-- Despejando dados para a tabela `tipos`
+>>>>>>> a754c10b7015580679f0efb35d71ab6cfaaf9ac3
 INSERT INTO
   `tipos` (`id`, `sigla`, `rotulo`)
 VALUES
   (1, 'chu', 'Churrasco'),
   (2, 'sob', 'Sobremesa');
 
+<<<<<<< HEAD
 -- -- Índices de tabela `tipos`
+=======
+-- Índices de tabela `tipos`
+>>>>>>> a754c10b7015580679f0efb35d71ab6cfaaf9ac3
 ALTER TABLE
   `tipos`
 ADD
   PRIMARY KEY (`id`);
 
+<<<<<<< HEAD
 -- -- AUTO_INCREMENT de tabela `tipos`
+=======
+-- AUTO_INCREMENT de tabela `tipos`
+>>>>>>> a754c10b7015580679f0efb35d71ab6cfaaf9ac3
 ALTER TABLE
   `tipos`
 MODIFY
   `id` int(11) NOT NULL AUTO_INCREMENT,
   AUTO_INCREMENT = 3;
 
+<<<<<<< HEAD
 -- -- Estrutura para tabela `tipos`
+=======
+-- Estrutura para tabela `tipos`
+>>>>>>> a754c10b7015580679f0efb35d71ab6cfaaf9ac3
 CREATE TABLE `usuarios` (
   `id` int(11) NOT NULL,
   `login` varchar(30) NOT NULL,
@@ -185,7 +205,11 @@ MODIFY
 ALTER TABLE
   `produtos`
 ADD
+<<<<<<< HEAD
   CONSTRAINT `tipo_id_fk` FOREIGN KEY (`tipo_id`) REFERENCES `tipos`(`id`);
+=======
+  CONSTRAINT `tipo_id_fk` FOREIGN KEY (`tipo_id`) REFERENCES `tipos`(`id`) ON DELETE no action ON UPDATE no action;
+>>>>>>> a754c10b7015580679f0efb35d71ab6cfaaf9ac3
 
 -- Criando a view vw_produtos
 CREATE VIEW vw_produtos AS

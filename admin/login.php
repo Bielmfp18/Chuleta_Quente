@@ -12,19 +12,25 @@ if ($_POST) {
     $numRow = $loginresult->num_rows;
     if (!isset($_SESSION)) {
         $sessionAntiga = session_name('chulettaaa');
-        session_start();
         $session_name_new = session_name();
+        session_start();
     }
-    if($numRow > 0){
-$_SESSION['login_usuario'] = $login;
-$_SESSION['nivel_usuario'] = $rowLogin['nivel'];
-$_SESSION['nome_da_sessao'] = session_name();
-if($rowLogin['nivel'] == 'sup'){
- echo "<script>window.open('index.php', '_self')</script>"; // echo "<script>window.open('index.php', '_blank')</script>"; abre a janela diministrativa em uma outra aba.
-}else{
-    echo"<script>window.open('../cliente/index.php?cliente=".$login."','_self')</script>"; //self carrega a páguna na mesma aba.
-}
-
+    if ($numRow > 0) {
+        $_SESSION['login_usuario'] = $login;
+        $_SESSION['nivel_usuario'] = $rowLogin['nivel'];
+        $_SESSION['nome_da_sessao'] = session_name();
+        if ($rowLogin['nivel'] == 'sup') {
+            echo "<script>
+            var login = '" . $login . "';
+            alert('Seja bem-vindo ' + login + '!');
+            window.location.href = 'index.php';
+        </script>";
+        } else {
+            echo "<script>
+        alert('Erro ao tentar logar. Faça o login novamente.');
+        window.location.href = 'login.php';
+    </script>";
+        }
     }
 }
 
@@ -36,7 +42,11 @@ if($rowLogin['nivel'] == 'sup'){
     <meta charset="UTF-8">
     <meta http-equiv="refresh" content="30;URL=../index.php">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<<<<<<< HEAD
     <link rel="stylesheet" href="../css/bootstrap.min.css">
+=======
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+>>>>>>> a754c10b7015580679f0efb35d71ab6cfaaf9ac3
     <script src="https://kit.fontawesome.com/2495680ceb.js" crossorigin="anonymous"></script>
     <!-- Link para CSS específico -->
     <link rel="stylesheet" href="../css/estilo.css" type="text/css">
@@ -68,7 +78,11 @@ if($rowLogin['nivel'] == 'sup'){
                                     <label for="senha">Senha:</label>
                                     <p class="input-group">
                                         <span class="input-group-addon">
+<<<<<<< HEAD
                                             <span class="glyphicon glyphicon-qrcode text-info" aria-hidden="true"></span>
+=======
+                                            <span class="glyphicon glyphicon-lock text-info" aria-hidden="true"></span>
+>>>>>>> a754c10b7015580679f0efb35d71ab6cfaaf9ac3
                                         </span>
                                         <input type="password" name="senha" id="senha" class="form-control" required autocomplete="off" placeholder="Digite sua senha.">
                                     </p>
@@ -76,6 +90,11 @@ if($rowLogin['nivel'] == 'sup'){
                                         <input type="submit" value="Entrar" class="btn btn-primary">
                                     </p>
                                 </form>
+<<<<<<< HEAD
+=======
+
+                                <br>
+>>>>>>> a754c10b7015580679f0efb35d71ab6cfaaf9ac3
                                 <p class="text-center">
                                     <small>
                                         <br>
