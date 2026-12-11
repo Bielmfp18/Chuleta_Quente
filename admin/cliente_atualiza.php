@@ -22,6 +22,7 @@ if (isset($_GET['id'])) {
     $sql_usuarios->close();
 }
 
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $id_cliente   = (int) $_GET['id'];
     $id_usuario   = (int) $cliente['usuario_id'];

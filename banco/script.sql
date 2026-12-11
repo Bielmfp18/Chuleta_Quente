@@ -123,39 +123,39 @@ MODIFY
   AUTO_INCREMENT = 10;
 
 -- -- Estrutura para tabela `tipos`
--- CREATE TABLE `tipos` (
---   `id` int(11) NOT NULL,
---   `sigla` varchar(3) NOT NULL,
---   `rotulo` varchar(15) NOT NULL
--- ) ENGINE = InnoDB DEFAULT CHARSET = utf8;
+CREATE TABLE `tipos` (
+  `id` int(11) NOT NULL,
+  `sigla` varchar(3) NOT NULL,
+  `rotulo` varchar(15) NOT NULL
+) ENGINE = InnoDB DEFAULT CHARSET = utf8;
 
 -- -- Despejando dados para a tabela `tipos`
--- INSERT INTO
---   `tipos` (`id`, `sigla`, `rotulo`)
--- VALUES
---   (1, 'chu', 'Churrasco'),
---   (2, 'sob', 'Sobremesa');
+INSERT INTO
+  `tipos` (`id`, `sigla`, `rotulo`)
+VALUES
+  (1, 'chu', 'Churrasco'),
+  (2, 'sob', 'Sobremesa');
 
 -- -- Índices de tabela `tipos`
--- ALTER TABLE
---   `tipos`
--- ADD
---   PRIMARY KEY (`id`);
+ALTER TABLE
+  `tipos`
+ADD
+  PRIMARY KEY (`id`);
 
 -- -- AUTO_INCREMENT de tabela `tipos`
--- ALTER TABLE
---   `tipos`
--- MODIFY
---   `id` int(11) NOT NULL AUTO_INCREMENT,
---   AUTO_INCREMENT = 3;
+ALTER TABLE
+  `tipos`
+MODIFY
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  AUTO_INCREMENT = 3;
 
 -- -- Estrutura para tabela `tipos`
--- CREATE TABLE `usuarios` (
---   `id` int(11) NOT NULL,
---   `login` varchar(30) NOT NULL,
---   `senha` varchar(32) NOT NULL,
---   `nivel` ENUM('sup', 'com') NOT NULL
--- ) ENGINE = InnoDB DEFAULT CHARSET = utf8;
+CREATE TABLE `usuarios` (
+  `id` int(11) NOT NULL,
+  `login` varchar(30) NOT NULL,
+  `senha` varchar(32) NOT NULL,
+  `nivel` ENUM('sup', 'com') NOT NULL
+) ENGINE = InnoDB DEFAULT CHARSET = utf8;
 
 -- Inserindo Dados na Tabela `usuarios'
 INSERT INTO
@@ -186,6 +186,7 @@ ALTER TABLE
   `produtos`
 ADD
   CONSTRAINT `tipo_id_fk` FOREIGN KEY (`tipo_id`) REFERENCES `tipos`(`id`);
+
 -- Criando a view vw_produtos
 CREATE VIEW vw_produtos AS
 SELECT
@@ -233,8 +234,8 @@ CREATE TABLE `cliente` (
 -- END$$
 
 -- DELIMITER ;
-  
-  
+
+
    -- CREATE TABLE IF NOT EXISTS cliente (
   --     id INT INT(11) PRIMARY KEY NOT NULL AUTO_INCREMENT,
   --     usuario_id INT NOT NULL,
